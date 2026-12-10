@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   AFTER_FOUNDING_PRICING,
   CANCELLATION_POLICY_SHORT,
+  COMMUNITY_ACCESS_AFTER_PAYMENT,
   SETUP_FEE_SUMMARY,
   WALLET_REFUND_NOTE,
   WALLET_USAGE_NOTE,
@@ -14,7 +15,7 @@ import { useReveal } from '../lib/motion';
 const faqs = [
   {
     q: 'What is included in Your AI Biz — All-in-One?',
-    a: 'Your own GoHighLevel account (client sub-account), AI Employee Unlimited (subject to fair use), A2P 10DLC registration, step-by-step training, and AI Biz community access — including weekly AI Biz Live, a niche template library, 7-day quick-start, and a monthly hot seat. Templates are for use in your account only; no resale or white-label rights. Community access is invite-only after you enroll.',
+    a: `Your own GoHighLevel account (client sub-account), AI Employee Unlimited (subject to fair use), A2P 10DLC registration, step-by-step training, and AI Biz community access — including weekly AI Biz Live, a niche template library, 7-day quick-start, and a monthly hot seat. Templates are for use in your account only; no resale or white-label rights. ${COMMUNITY_ACCESS_AFTER_PAYMENT}`,
   },
   {
     q: 'What is Founding Member pricing?',
@@ -34,7 +35,7 @@ const faqs = [
   },
   {
     q: 'How do I access the AI Biz community?',
-    a: 'The community is invite-only. You receive access after completing enrollment through Get Your AI Biz.',
+    a: COMMUNITY_ACCESS_AFTER_PAYMENT,
   },
 ];
 

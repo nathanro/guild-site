@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { motion } from 'framer-motion';
 import { getPrimaryCtaUrl, IN_PAGE_ANCHORS } from '../lib/urls';
 import { usePrefersReducedMotion } from '../lib/motion';
@@ -17,6 +17,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const reduced = usePrefersReducedMotion();
   const primaryCta = getPrimaryCtaUrl();
+  const headerRef = useRef(null);
+  const menuId = useId();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -24,22 +26,35 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const headerMotion = reduced
-    ? { initial: false }
-    : {
-        initial: { y: -24, opacity: 1 },
-        animate: { y: 0, opacity: 1 },
-        transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-      };
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    const onPointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [isOpen]);
 
   return (
-    <motion.header
+    <header
+      ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? 'bg-ink/85 backdrop-blur-xl border-b border-white/[0.06]'
           : 'bg-transparent border-b border-transparent'
       }`}
-      {...headerMotion}
     >
       <nav className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-6 py-4">
         <a href="/" className="flex items-center gap-2.5 group shrink-0 min-w-0">
@@ -77,8 +92,11 @@ export default function Header() {
         </div>
 
         <button
+          type="button"
           className="lg:hidden text-cream p-2 shrink-0"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls={menuId}
           aria-label="Toggle menu"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -93,10 +111,11 @@ export default function Header() {
 
       {isOpen && (
         <motion.div
+          id={menuId}
           className="lg:hidden bg-ink/95 backdrop-blur-xl border-b border-white/[0.06] px-6 py-6 flex flex-col gap-1"
-          initial={reduced ? false : { opacity: 1, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
+          initial={false}
+          animate={{ opacity: 1 }}
+          transition={reduced ? { duration: 0 } : { duration: 0.2 }}
         >
           {navLinks.map((link) => (
             <a
@@ -113,6 +132,6 @@ export default function Header() {
           </a>
         </motion.div>
       )}
-    </motion.header>
+    </header>
   );
 }

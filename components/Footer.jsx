@@ -14,14 +14,9 @@ const columns = [
   },
   {
     title: 'Resources',
-    getLinks: () => {
-      const cta = getPrimaryCtaUrl();
-      return [
-        { label: 'Get Your AI Biz', href: cta, external: true },
-        { label: "What's included", href: IN_PAGE_ANCHORS.stack },
-        { label: 'Pricing', href: IN_PAGE_ANCHORS.pricing },
-      ];
-    },
+    getLinks: () => [
+      { label: 'Get Your AI Biz', href: getPrimaryCtaUrl(), external: true },
+    ],
   },
   {
     title: 'Legal',

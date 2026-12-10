@@ -1,5 +1,6 @@
 import './globals.css';
 import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { SITE_URL } from '../lib/offer';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -23,22 +24,41 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'PubliExpert AI Guild — Master AI Tools & Community',
+  metadataBase: new URL(SITE_URL),
+  title: 'PubliExpert AI Biz — Tools, Training & Community',
   description:
-    'Join the elite AI community. Learn Followr, GHL, Answerly, AI automation & grow your business.',
+    'Your AI Biz — All-in-One: GoHighLevel, AI Employee Unlimited, training, and the AI Biz community.',
   keywords:
-    'AI, automation, GHL, Followr, Answerly, community, entrepreneurship',
+    'AI Biz, GoHighLevel, AI Employee, automation, community, entrepreneurship, PubliExpert',
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    title: 'PubliExpert AI Guild',
-    description: 'Join 500+ entrepreneurs mastering AI automation.',
-    url: 'https://guild.publiexpert.com',
-    siteName: 'PubliExpert AI Guild',
+    title: 'PubliExpert AI Biz',
+    description:
+      'Your AI Biz — All-in-One: GoHighLevel, AI Employee Unlimited, training, and community.',
+    url: SITE_URL,
+    siteName: 'PubliExpert AI Biz',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'PubliExpert AI Biz — Your AI Biz All-in-One',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PubliExpert AI Guild',
-    description: 'Join the elite AI community.',
+    title: 'PubliExpert AI Biz',
+    description:
+      'Your AI Biz — All-in-One: GoHighLevel, AI Employee Unlimited, training, and community.',
+    images: ['/og-image.png'],
+  },
+  icons: {
+    icon: '/favicon.png',
+    apple: '/apple-icon.png',
   },
 };
 

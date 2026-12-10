@@ -2,61 +2,65 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  AFTER_FOUNDING_PRICING,
+  CANCELLATION_POLICY_SHORT,
+  COMMUNITY_ACCESS_AFTER_PAYMENT,
+  SETUP_FEE_SUMMARY,
+  WALLET_REFUND_NOTE,
+  WALLET_USAGE_NOTE,
+} from '../lib/offer';
+import { useReveal } from '../lib/motion';
 
 const faqs = [
   {
-    q: 'What exactly is included in the membership?',
-    a: 'Your $67/month gets you access to the full tool stack (GoHighLevel Pro, Followr AI, Answerly, New Oaks, Elementor Pro, Divi Pro, and managed hosting), weekly live training sessions, done-for-you playbooks, white-label templates, the certification program, and the private community.',
+    q: 'What is included in Your AI Biz — All-in-One?',
+    a: `Your own GoHighLevel account (client sub-account), AI Employee Unlimited (subject to fair use), A2P 10DLC registration, step-by-step training, and AI Biz community access — including weekly AI Biz Live, a niche template library, 7-day quick-start, and a monthly hot seat. Templates are for use in your account only; no resale or white-label rights. ${COMMUNITY_ACCESS_AFTER_PAYMENT}`,
   },
   {
-    q: 'Do I need technical experience to get value from the Guild?',
-    a: 'No. The playbooks and weekly trainings are designed for entrepreneurs at every level. Many members start with zero automation experience and follow the step-by-step systems to launch their first funnels within weeks.',
+    q: 'What is Founding Member pricing?',
+    a: `Founding Members pay $197/month for Your AI Biz — All-in-One for the first 50 clients, and keep that rate only while subscribed. ${SETUP_FEE_SUMMARY} ${AFTER_FOUNDING_PRICING}`,
   },
   {
-    q: 'Can I cancel anytime?',
-    a: 'Yes. Membership is billed monthly with no long-term contracts. You can cancel from your account dashboard at any time and keep access until the end of your billing period.',
+    q: 'How do phone, SMS, and carrier fees work?',
+    a: WALLET_USAGE_NOTE,
   },
   {
-    q: 'Can I use the white-label materials with my own clients?',
-    a: 'Absolutely. The white-label templates, scripts, and workflows are licensed for you to rebrand and use in your own client work — that’s one of the most popular reasons members join.',
+    q: 'How do I cancel? Are refunds available?',
+    a: `To cancel, email info@publiexpert.com. ${CANCELLATION_POLICY_SHORT} ${WALLET_REFUND_NOTE} Wallet funds already spent are not refunded.`,
   },
   {
-    q: 'How do the tool licenses work?',
-    a: 'Tool access is provisioned through the Guild’s partner accounts as part of your membership. As long as your membership is active, your access stays active.',
+    q: 'Do I need technical experience?',
+    a: 'No. Training and the 7-day quick-start are designed to walk you through setup step by step, whether you are new to GoHighLevel or refining an existing account.',
+  },
+  {
+    q: 'How do I access the AI Biz community?',
+    a: COMMUNITY_ACCESS_AFTER_PAYMENT,
   },
 ];
 
 export default function FAQ() {
   const [open, setOpen] = useState(0);
+  const headerMotion = useReveal(20);
+  const listMotion = useReveal(20, 0.6);
 
   return (
     <section id="faq" className="py-28 px-6">
       <div className="max-w-3xl mx-auto">
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div className="text-center mb-14" {...headerMotion}>
           <p className="eyebrow-center mb-5">FAQ</p>
           <h2 className="font-serif text-4xl lg:text-5xl leading-[1.05] tracking-tight text-cream">
             Questions, <em className="text-muted">answered.</em>
           </h2>
         </motion.div>
 
-        <motion.div
-          className="flex flex-col gap-3"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
+        <motion.div className="flex flex-col gap-3" {...listMotion}>
           {faqs.map((faq, i) => {
             const isOpen = open === i;
             return (
-              <div key={i} className="card overflow-hidden">
+              <div key={faq.q} className="card overflow-hidden">
                 <button
+                  type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                   aria-expanded={isOpen}
@@ -77,9 +81,9 @@ export default function FAQ() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <p className="px-6 pb-6 text-[15px] text-muted leading-relaxed">

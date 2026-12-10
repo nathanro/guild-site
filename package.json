@@ -1,7 +1,7 @@
 {
-  "name": "publiexpert-ai-guild",
+  "name": "publiexpert-ai-biz",
   "version": "1.0.0",
-  "description": "PubliExpert AI Guild - Elite AI Community Landing Page",
+  "description": "PubliExpert AI Biz — landing page for Your AI Biz All-in-One",
   "private": true,
   "scripts": {
     "dev": "next dev",

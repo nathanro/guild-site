@@ -20,16 +20,16 @@ const Icon = ({ path }) => (
 const features = [
   {
     icon: <Icon path={<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>} />,
-    title: 'Elite Community',
+    title: 'Private Community',
     description:
-      'Network with 500+ entrepreneurs and AI operators. Weekly live sessions, mastermind groups, and direct mentorship from top performers.',
+      'Connect with entrepreneurs and AI operators in the AI Biz community. Live sessions, mastermind groups, and peer support.',
     span: 'lg:col-span-2',
   },
   {
     icon: <Icon path={<><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></>} />,
     title: 'Live Training',
     description:
-      'Weekly live workshops teaching practical AI automation. Learn from real use cases, not theory.',
+      'Live workshops teaching practical AI automation. Learn from real use cases, not theory.',
     span: '',
   },
   {
@@ -48,9 +48,9 @@ const features = [
   },
   {
     icon: <Icon path={<><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></>} />,
-    title: 'Weekly Live Training',
+    title: 'Ongoing Workshops',
     description:
-      'Live workshops every week covering new AI tools, automation strategies, and advanced growth tactics.',
+      'Regular workshops covering new AI tools, automation strategies, and advanced growth tactics.',
     span: '',
   },
   {
@@ -97,7 +97,7 @@ export default function Features() {
             <em className="text-muted">Nothing you don&apos;t.</em>
           </h2>
           <p className="text-lg text-muted leading-relaxed">
-            The Guild bundles the tools, the training, and the network — so you
+            AI Biz bundles the tools, the training, and the network — so you
             can stop assembling your stack and start shipping.
           </p>
         </motion.div>

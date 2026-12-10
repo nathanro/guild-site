@@ -23,22 +23,24 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'PubliExpert AI Guild — Master AI Tools & Community',
+  title: 'PubliExpert AI Biz — Tools, Training & Community',
   description:
-    'Join the elite AI community. Learn Followr, GHL, Answerly, AI automation & grow your business.',
+    'Your AI Biz — All-in-One: professional AI tools, training, and private community for entrepreneurs.',
   keywords:
-    'AI, automation, GHL, Followr, Answerly, community, entrepreneurship',
+    'AI, automation, GHL, Followr, Answerly, community, entrepreneurship, AI Biz',
   openGraph: {
-    title: 'PubliExpert AI Guild',
-    description: 'Join 500+ entrepreneurs mastering AI automation.',
+    title: 'PubliExpert AI Biz',
+    description:
+      'Your AI Biz — All-in-One: tools, training, and community for entrepreneurs building with AI.',
     url: 'https://guild.publiexpert.com',
-    siteName: 'PubliExpert AI Guild',
+    siteName: 'PubliExpert AI Biz',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PubliExpert AI Guild',
-    description: 'Join the elite AI community.',
+    title: 'PubliExpert AI Biz',
+    description:
+      'Your AI Biz — All-in-One: tools, training, and community.',
   },
 };
 

@@ -2,32 +2,43 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getCommunityLoginUrl } from '../lib/urls';
 
 const faqs = [
   {
-    q: 'What exactly is included in the membership?',
-    a: 'Your $67/month gets you access to the full tool stack (GoHighLevel Pro, Followr AI, Answerly, New Oaks, Elementor Pro, Divi Pro, and managed hosting), weekly live training sessions, done-for-you playbooks, white-label templates, the certification program, and the private community.',
+    q: 'What exactly is included in Your AI Biz — All-in-One?',
+    a: 'The All-in-One package includes access to the professional tool stack (GoHighLevel Pro, Followr AI, Answerly, New Oaks, Elementor Pro, Divi Pro, and managed hosting), live training, done-for-you playbooks, white-label templates, and AI Biz private community access.',
   },
   {
-    q: 'Do I need technical experience to get value from the Guild?',
-    a: 'No. The playbooks and weekly trainings are designed for entrepreneurs at every level. Many members start with zero automation experience and follow the step-by-step systems to launch their first funnels within weeks.',
+    q: 'Do I need technical experience to get value from AI Biz?',
+    a: 'No. The playbooks and trainings are designed for entrepreneurs at every level. Many members start with zero automation experience and follow the step-by-step systems to launch their first funnels within weeks.',
   },
   {
-    q: 'Can I cancel anytime?',
-    a: 'Yes. Membership is billed monthly with no long-term contracts. You can cancel from your account dashboard at any time and keep access until the end of your billing period.',
+    q: 'What is Founding Member pricing?',
+    a: 'Founding Members pay $197/month for Your AI Biz — All-in-One. That rate is available to the first 50 clients and stays in place only while you remain subscribed. The first 20 Founding Members also receive free setup.',
+  },
+  {
+    q: 'Can I cancel anytime? Are refunds available?',
+    a: 'Yes, you can cancel anytime from your account dashboard and keep access until the end of your billing period. We do not offer refunds. See our cancellation policy for details.',
   },
   {
     q: 'Can I use the white-label materials with my own clients?',
     a: 'Absolutely. The white-label templates, scripts, and workflows are licensed for you to rebrand and use in your own client work — that’s one of the most popular reasons members join.',
   },
   {
+    q: 'How do I access the community if I’m already a member?',
+    a: `Log in with the credentials you received when you joined at your community portal.`,
+    communityLink: true,
+  },
+  {
     q: 'How do the tool licenses work?',
-    a: 'Tool access is provisioned through the Guild’s partner accounts as part of your membership. As long as your membership is active, your access stays active.',
+    a: 'Tool access is provisioned through PubliExpert partner accounts as part of your All-in-One package. As long as your subscription is active, your access stays active.',
   },
 ];
 
 export default function FAQ() {
   const [open, setOpen] = useState(0);
+  const communityUrl = getCommunityLoginUrl();
 
   return (
     <section id="faq" className="py-28 px-6">
@@ -55,7 +66,7 @@ export default function FAQ() {
           {faqs.map((faq, i) => {
             const isOpen = open === i;
             return (
-              <div key={i} className="card overflow-hidden">
+              <div key={faq.q} className="card overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
@@ -84,6 +95,18 @@ export default function FAQ() {
                     >
                       <p className="px-6 pb-6 text-[15px] text-muted leading-relaxed">
                         {faq.a}
+                        {faq.communityLink ? (
+                          <>
+                            {' '}
+                            <a
+                              href={communityUrl}
+                              className="text-cream/80 hover:text-cream underline underline-offset-2"
+                            >
+                              Log in to the community
+                            </a>
+                            .
+                          </>
+                        ) : null}
                       </p>
                     </motion.div>
                   )}

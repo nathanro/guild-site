@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { getPrimaryCtaUrl, IN_PAGE_ANCHORS } from '../lib/urls';
 
 const navLinks = [
-  { href: '#features', label: 'Membership' },
-  { href: '#stack', label: 'The Stack' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
+  { href: IN_PAGE_ANCHORS.features, label: 'Membership' },
+  { href: IN_PAGE_ANCHORS.stack, label: 'The Stack' },
+  { href: IN_PAGE_ANCHORS.pricing, label: 'Pricing' },
+  { href: IN_PAGE_ANCHORS.faq, label: 'FAQ' },
 ];
 
 export default function Header() {
@@ -20,8 +21,8 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const redirectToGuild = () => {
-    window.location.href = process.env.NEXT_PUBLIC_GUILD_REDIRECT;
+  const goToPrimaryCta = () => {
+    window.location.href = getPrimaryCtaUrl();
   };
 
   return (
@@ -36,18 +37,16 @@ export default function Header() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <nav className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
+        <a href="/" className="flex items-center gap-2.5 group">
           <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-ink font-bold text-sm">
             ⌘
           </span>
           <span className="font-semibold text-[15px] tracking-tight text-cream">
             PubliExpert{' '}
-            <span className="text-muted font-normal">AI Guild</span>
+            <span className="text-muted font-normal">AI Biz</span>
           </span>
         </a>
 
-        {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
@@ -62,17 +61,16 @@ export default function Header() {
 
         <div className="hidden md:block">
           <button
-            onClick={redirectToGuild}
+            onClick={goToPrimaryCta}
             className="btn-primary !px-5 !py-2.5 !text-sm"
           >
-            Join the Guild
+            Get Your AI Biz
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </button>
         </div>
 
-        {/* Mobile toggle */}
         <button
           className="md:hidden text-cream p-2"
           onClick={() => setIsOpen(!isOpen)}
@@ -88,7 +86,6 @@ export default function Header() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {isOpen && (
         <motion.div
           className="md:hidden bg-ink/95 backdrop-blur-xl border-b border-white/[0.06] px-6 py-6 flex flex-col gap-1"
@@ -106,8 +103,8 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <button onClick={redirectToGuild} className="btn-primary mt-4">
-            Join the Guild
+          <button onClick={goToPrimaryCta} className="btn-primary mt-4">
+            Get Your AI Biz
           </button>
         </motion.div>
       )}

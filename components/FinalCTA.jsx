@@ -1,15 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { getPrimaryCtaUrl } from '../lib/urls';
 
 export default function FinalCTA() {
-  const redirectToGuild = () => {
-    window.location.href = process.env.NEXT_PUBLIC_GUILD_REDIRECT;
+  const goToPrimaryCta = () => {
+    window.location.href = getPrimaryCtaUrl();
   };
 
   return (
     <section className="py-28 px-6 relative overflow-hidden">
-      {/* Glow backdrop */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/[0.08] rounded-full blur-[120px] pointer-events-none" />
 
       <motion.div
@@ -27,11 +27,11 @@ export default function FinalCTA() {
           </em>
         </h2>
         <p className="text-lg text-muted max-w-xl mx-auto mb-10 leading-relaxed">
-          Join 500+ entrepreneurs who replaced their scattered tool bills with
-          one membership — and got a community in the bargain.
+          Replace scattered tool bills with Your AI Biz — All-in-One and get the
+          community, training, and stack in one place.
         </p>
-        <button onClick={redirectToGuild} className="btn-primary !px-10 !py-4 !text-base">
-          Join the Guild — $67/mo
+        <button onClick={goToPrimaryCta} className="btn-primary !px-10 !py-4 !text-base">
+          Get Your AI Biz
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>

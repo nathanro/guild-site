@@ -1,18 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import {
+  APPROVED_INCLUDES,
+  CANCELLATION_POLICY_SHORT,
+  WALLET_REFUND_NOTE,
+} from '../lib/offer';
 import { getCommunityLoginUrl, getPrimaryCtaUrl } from '../lib/urls';
-
-const includes = [
-  'Your AI Biz — All-in-One package',
-  'AI Biz private community access',
-  'Complete professional tool stack',
-  'Live training & workshops',
-  'Done-for-you playbooks',
-  'White-label templates',
-  'Practical guides & resources',
-  'Priority support',
-];
+import { useReveal } from '../lib/motion';
 
 const Check = () => (
   <svg
@@ -31,43 +26,41 @@ const Check = () => (
 );
 
 export default function Pricing() {
-  const goToPrimaryCta = () => {
-    window.location.href = getPrimaryCtaUrl();
-  };
+  const primaryCta = getPrimaryCtaUrl();
+  const communityUrl = getCommunityLoginUrl();
+  const leftMotion = useReveal(20);
+  const cardMotion = useReveal(28, 0.7);
 
   return (
     <section id="pricing" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <motion.div {...leftMotion}>
             <p className="eyebrow mb-5">Pricing</p>
             <h2 className="font-serif text-4xl lg:text-6xl leading-[1.05] tracking-tight text-cream mb-6">
-              All-in-One.
+              Founding Member
               <br />
-              <em className="text-muted">Community included.</em>
+              <em className="text-muted">All-in-One.</em>
             </h2>
-            <p className="text-lg text-muted leading-relaxed mb-8 max-w-md">
-              AI Biz community access is included in Your AI Biz — All-in-One.
-              Founding Member pricing is for the first clients who join at this
-              rate and keep it only while subscribed.
+            <p className="text-lg text-muted leading-relaxed mb-6 max-w-md">
+              AI Biz community access is included in Your AI Biz — All-in-One at
+              $197/month for Founding Members (first 50 clients; rate kept only
+              while subscribed).
             </p>
-            <div className="flex flex-col gap-3 text-sm text-muted">
-              <div className="flex items-center gap-2">
-                <Check /> Cancel anytime
-              </div>
-              <div className="flex items-center gap-2">
-                <Check /> No refunds — see our cancellation policy
-              </div>
-              <div className="flex items-center gap-2">
+            <p className="text-sm text-muted leading-relaxed mb-6 max-w-md">
+              After the founding period: $297/month plus $497 setup. Setup is free
+              for clients 1–20 and $249 for clients 21–50. Phone number fees,
+              SMS, voice minutes, and carrier fees are billed from your prepaid
+              wallet with auto-recharge. WhatsApp is not included.
+            </p>
+            <div className="space-y-3 text-sm text-muted max-w-md">
+              <p className="text-cream/90">{CANCELLATION_POLICY_SHORT}</p>
+              <p>{WALLET_REFUND_NOTE}</p>
+              <div className="flex items-start gap-2 pt-2">
                 <Check />
                 <a
-                  href={getCommunityLoginUrl()}
-                  className="text-cream/80 hover:text-cream underline underline-offset-2"
+                  href={communityUrl}
+                  className="text-cream/80 hover:text-cream underline underline-offset-2 break-words min-w-0"
                 >
                   Current members: log in to the community
                 </a>
@@ -75,13 +68,7 @@ export default function Pricing() {
             </div>
           </motion.div>
 
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
+          <motion.div className="relative" {...cardMotion}>
             <div className="absolute -inset-4 bg-primary/10 rounded-[2rem] blur-2xl pointer-events-none" />
 
             <div className="relative card !bg-surface !rounded-3xl p-8 lg:p-10 !border-white/10">
@@ -99,30 +86,30 @@ export default function Pricing() {
                 <span className="text-muted">/month</span>
               </div>
               <p className="text-sm text-muted mb-4">
-                Founding Member price for the first 50 clients, locked only while
+                Founding Member pricing for the first 50 clients, locked only while
                 you stay subscribed.
               </p>
-              <p className="text-sm text-cream/85 mb-8">
-                Free setup for the first 20 Founding Members.
+              <p className="text-sm text-cream/85 mb-6">
+                Free setup for clients 1–20. $249 setup for clients 21–50.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 mb-9">
-                {includes.map((item) => (
-                  <div key={item} className="flex items-center gap-2.5">
+              <div className="grid grid-cols-1 gap-y-3 mb-9">
+                {APPROVED_INCLUDES.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5">
                     <Check />
                     <span className="text-[14px] text-cream/85">{item}</span>
                   </div>
                 ))}
               </div>
 
-              <button onClick={goToPrimaryCta} className="btn-primary w-full">
+              <a href={primaryCta} className="btn-primary w-full justify-center">
                 Get Your AI Biz
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
-              </button>
-              <p className="text-center text-xs text-muted mt-4">
-                Billed monthly · Cancel anytime · No refunds
+              </a>
+              <p className="text-center text-xs text-muted mt-4 leading-relaxed">
+                {CANCELLATION_POLICY_SHORT}
               </p>
             </div>
           </motion.div>

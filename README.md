@@ -1,6 +1,6 @@
-# PubliExpert AI Guild - Landing Page
+# PubliExpert AI Biz — Landing Page
 
-Sitio web moderno y convertidor para PubliExpert AI Guild construido con **Next.js 15**, **React 19**, **Tailwind CSS**, **Framer Motion**, e **Impeccable design system**.
+Marketing site for **Your AI Biz — All-in-One** at guild.publiexpert.com. Built with **Next.js 15**, **React 19**, **Tailwind CSS**, and **Framer Motion**.
 
 ## 🚀 Features
 
@@ -77,7 +77,7 @@ guild-site/
 │   ├── Header.jsx           # Navegación
 │   ├── Hero.jsx             # Sección hero
 │   ├── Features.jsx         # Features grid
-│   ├── ToolsStack.jsx       # Stack de herramientas
+│   ├── IncludedStack.jsx    # Approved All-in-One inclusions
 │   ├── Pricing.jsx          # Pricing section
 │   └── Footer.jsx           # Footer
 ├── public/                  # Archivos estáticos

@@ -41,31 +41,34 @@ export default function Header() {
       }`}
       {...headerMotion}
     >
-      <nav className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
-        <a href="/" className="flex items-center gap-2.5 group">
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-ink font-bold text-sm">
+      <nav className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-6 py-4">
+        <a href="/" className="flex items-center gap-2.5 group shrink-0 min-w-0">
+          <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-ink font-bold text-sm">
             ⌘
           </span>
-          <span className="font-semibold text-[15px] tracking-tight text-cream">
+          <span className="font-semibold text-[15px] tracking-tight text-cream whitespace-nowrap">
             PubliExpert{' '}
             <span className="text-muted font-normal">AI Biz</span>
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5 shrink-0">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="px-4 py-2 text-sm text-muted hover:text-cream transition-colors duration-200"
+              className="px-3 py-2 text-sm text-muted hover:text-cream transition-colors duration-200 whitespace-nowrap"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden md:block">
-          <a href={primaryCta} className="btn-primary !px-5 !py-2.5 !text-sm">
+        <div className="hidden lg:block shrink-0">
+          <a
+            href={primaryCta}
+            className="btn-primary !px-5 !py-2.5 !text-sm whitespace-nowrap"
+          >
             Get Your AI Biz
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -74,7 +77,7 @@ export default function Header() {
         </div>
 
         <button
-          className="md:hidden text-cream p-2"
+          className="lg:hidden text-cream p-2 shrink-0"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -90,7 +93,7 @@ export default function Header() {
 
       {isOpen && (
         <motion.div
-          className="md:hidden bg-ink/95 backdrop-blur-xl border-b border-white/[0.06] px-6 py-6 flex flex-col gap-1"
+          className="lg:hidden bg-ink/95 backdrop-blur-xl border-b border-white/[0.06] px-6 py-6 flex flex-col gap-1"
           initial={reduced ? false : { opacity: 1, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}

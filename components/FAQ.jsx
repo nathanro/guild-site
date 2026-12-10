@@ -3,24 +3,26 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  AFTER_FOUNDING_PRICING,
   CANCELLATION_POLICY_SHORT,
+  SETUP_FEE_SUMMARY,
   WALLET_REFUND_NOTE,
+  WALLET_USAGE_NOTE,
 } from '../lib/offer';
-import { getCommunityLoginUrl } from '../lib/urls';
 import { useReveal } from '../lib/motion';
 
 const faqs = [
   {
     q: 'What is included in Your AI Biz — All-in-One?',
-    a: 'Your own GoHighLevel account set up for your business, AI Employee Unlimited (subject to fair use), A2P 10DLC registration, step-by-step training, and AI Biz community access — including weekly AI Biz Live, a niche template library, 7-day quick-start, and a monthly hot seat. Templates are for use in your account only; no resale or white-label rights.',
+    a: 'Your own GoHighLevel account (client sub-account), AI Employee Unlimited (subject to fair use), A2P 10DLC registration, step-by-step training, and AI Biz community access — including weekly AI Biz Live, a niche template library, 7-day quick-start, and a monthly hot seat. Templates are for use in your account only; no resale or white-label rights. Community access is invite-only after you enroll.',
   },
   {
     q: 'What is Founding Member pricing?',
-    a: 'Founding Members pay $197/month for Your AI Biz — All-in-One for the first 50 clients, and keep that rate only while subscribed. Setup is free for clients 1–20 and $249 for clients 21–50. After the founding period, pricing is $297/month plus $497 setup.',
+    a: `Founding Members pay $197/month for Your AI Biz — All-in-One for the first 50 clients, and keep that rate only while subscribed. ${SETUP_FEE_SUMMARY} ${AFTER_FOUNDING_PRICING}`,
   },
   {
     q: 'How do phone, SMS, and carrier fees work?',
-    a: 'Phone number fees, SMS, voice minutes, and carrier fees are billed from your prepaid wallet with auto-recharge. WhatsApp is not included.',
+    a: WALLET_USAGE_NOTE,
   },
   {
     q: 'How do I cancel? Are refunds available?',
@@ -31,15 +33,13 @@ const faqs = [
     a: 'No. Training and the 7-day quick-start are designed to walk you through setup step by step, whether you are new to GoHighLevel or refining an existing account.',
   },
   {
-    q: 'How do I access the community if I’m already a member?',
-    a: 'Log in with the credentials you received when you joined.',
-    communityLink: true,
+    q: 'How do I access the AI Biz community?',
+    a: 'The community is invite-only. You receive access after completing enrollment through Get Your AI Biz.',
   },
 ];
 
 export default function FAQ() {
   const [open, setOpen] = useState(0);
-  const communityUrl = getCommunityLoginUrl();
   const headerMotion = useReveal(20);
   const listMotion = useReveal(20, 0.6);
 
@@ -87,18 +87,6 @@ export default function FAQ() {
                     >
                       <p className="px-6 pb-6 text-[15px] text-muted leading-relaxed">
                         {faq.a}
-                        {faq.communityLink ? (
-                          <>
-                            {' '}
-                            <a
-                              href={communityUrl}
-                              className="text-cream/80 hover:text-cream underline underline-offset-2"
-                            >
-                              Log in to the community
-                            </a>
-                            .
-                          </>
-                        ) : null}
                       </p>
                     </motion.div>
                   )}

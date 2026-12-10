@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  DEFAULT_URLS,
-  getCommunityLoginUrl,
-  IN_PAGE_ANCHORS,
-} from '../lib/urls';
-
-const communityLogin = () => getCommunityLoginUrl();
+import { DEFAULT_URLS, getPrimaryCtaUrl, IN_PAGE_ANCHORS } from '../lib/urls';
 
 const columns = [
   {
@@ -21,11 +15,11 @@ const columns = [
   {
     title: 'Resources',
     getLinks: () => {
-      const login = communityLogin();
+      const cta = getPrimaryCtaUrl();
       return [
-        { label: 'Community login', href: login, external: true },
-        { label: 'AI Biz Live', href: login, external: true },
-        { label: 'Template library', href: login, external: true },
+        { label: 'Get Your AI Biz', href: cta, external: true },
+        { label: "What's included", href: IN_PAGE_ANCHORS.stack },
+        { label: 'Pricing', href: IN_PAGE_ANCHORS.pricing },
       ];
     },
   },
@@ -73,14 +67,6 @@ export default function Footer() {
             <p className="text-sm text-muted leading-relaxed max-w-xs">
               Your AI Biz — All-in-One: GoHighLevel, AI Employee Unlimited,
               training, and community.
-            </p>
-            <p className="text-sm text-muted mt-4 break-words">
-              <a
-                href={communityLogin()}
-                className="text-cream/80 hover:text-cream underline underline-offset-4 decoration-white/20 break-all"
-              >
-                Members: log in to the community
-              </a>
             </p>
           </div>
 

@@ -23,7 +23,7 @@ const features = [
     icon: <Icon path={<><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></>} />,
     title: 'GoHighLevel, ready for you',
     description:
-      'Your own GoHighLevel account set up for your business — CRM, funnels, and automation in one place.',
+      'Your own GoHighLevel client sub-account — CRM, funnels, and automation in one place. Setup is free for the first 20 clients, $249 for clients 21–50, then $497.',
     span: 'lg:col-span-2',
   },
   {
@@ -90,8 +90,7 @@ export default function Features() {
           </h2>
           <p className="text-lg text-muted leading-relaxed">
             AI Biz bundles your GoHighLevel account, AI Employee Unlimited,
-            training, and community — without promising tools or rights that
-            are not part of this plan.
+            training, and community.
           </p>
         </motion.div>
 

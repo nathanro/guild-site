@@ -1,14 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { getCommunityLoginUrl, getPrimaryCtaUrl, IN_PAGE_ANCHORS } from '../lib/urls';
+import { getPrimaryCtaUrl, IN_PAGE_ANCHORS } from '../lib/urls';
 import { useHeroStagger, usePrefersReducedMotion } from '../lib/motion';
 
 export default function Hero() {
   const reduced = usePrefersReducedMotion();
   const { container, item, containerProps } = useHeroStagger(reduced);
   const primaryCta = getPrimaryCtaUrl();
-  const communityUrl = getCommunityLoginUrl();
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden px-6 pt-32 pb-20">
@@ -51,7 +50,7 @@ export default function Hero() {
 
         <motion.div
           {...(item ? { variants: item } : {})}
-          className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-6"
+          className="flex flex-col sm:flex-row gap-3 justify-center items-center"
         >
           <a href={primaryCta} className="btn-primary">
             Get Your AI Biz
@@ -63,15 +62,6 @@ export default function Hero() {
             See what&apos;s included
           </a>
         </motion.div>
-
-        <motion.p {...(item ? { variants: item } : {})} className="text-center text-sm text-muted">
-          <a
-            href={communityUrl}
-            className="text-cream/80 hover:text-cream underline underline-offset-4 decoration-white/20"
-          >
-            Members: log in to the community
-          </a>
-        </motion.p>
       </motion.div>
     </section>
   );

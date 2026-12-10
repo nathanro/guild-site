@@ -3,10 +3,13 @@
 import { motion } from 'framer-motion';
 import {
   APPROVED_INCLUDES,
+  AFTER_FOUNDING_PRICING,
   CANCELLATION_POLICY_SHORT,
+  SETUP_FEE_SUMMARY,
   WALLET_REFUND_NOTE,
+  WALLET_USAGE_NOTE,
 } from '../lib/offer';
-import { getCommunityLoginUrl, getPrimaryCtaUrl } from '../lib/urls';
+import { getPrimaryCtaUrl } from '../lib/urls';
 import { useReveal } from '../lib/motion';
 
 const Check = () => (
@@ -27,7 +30,6 @@ const Check = () => (
 
 export default function Pricing() {
   const primaryCta = getPrimaryCtaUrl();
-  const communityUrl = getCommunityLoginUrl();
   const leftMotion = useReveal(20);
   const cardMotion = useReveal(28, 0.7);
 
@@ -47,24 +49,15 @@ export default function Pricing() {
               $197/month for Founding Members (first 50 clients; rate kept only
               while subscribed).
             </p>
+            <p className="text-sm text-muted leading-relaxed mb-3 max-w-md">
+              {AFTER_FOUNDING_PRICING} {SETUP_FEE_SUMMARY}
+            </p>
             <p className="text-sm text-muted leading-relaxed mb-6 max-w-md">
-              After the founding period: $297/month plus $497 setup. Setup is free
-              for clients 1–20 and $249 for clients 21–50. Phone number fees,
-              SMS, voice minutes, and carrier fees are billed from your prepaid
-              wallet with auto-recharge. WhatsApp is not included.
+              {WALLET_USAGE_NOTE}
             </p>
             <div className="space-y-3 text-sm text-muted max-w-md">
               <p className="text-cream/90">{CANCELLATION_POLICY_SHORT}</p>
               <p>{WALLET_REFUND_NOTE}</p>
-              <div className="flex items-start gap-2 pt-2">
-                <Check />
-                <a
-                  href={communityUrl}
-                  className="text-cream/80 hover:text-cream underline underline-offset-2 break-words min-w-0"
-                >
-                  Current members: log in to the community
-                </a>
-              </div>
             </div>
           </motion.div>
 
@@ -90,7 +83,7 @@ export default function Pricing() {
                 you stay subscribed.
               </p>
               <p className="text-sm text-cream/85 mb-6">
-                Free setup for clients 1–20. $249 setup for clients 21–50.
+                {SETUP_FEE_SUMMARY}
               </p>
 
               <div className="grid grid-cols-1 gap-y-3 mb-9">

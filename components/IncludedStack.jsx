@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { APPROVED_INCLUDES } from '../lib/offer';
+import { APPROVED_INCLUDES, WALLET_USAGE_NOTE } from '../lib/offer';
 import { usePrefersReducedMotion, useReveal, useStaggerChild } from '../lib/motion';
 
 export default function IncludedStack() {
@@ -51,11 +51,7 @@ export default function IncludedStack() {
           ))}
 
           <div className="px-6 sm:px-8 py-6 border-t border-white/[0.09] bg-primary/[0.04] text-[15px] text-muted leading-relaxed space-y-2">
-            <p>
-              Phone number fees, SMS, voice minutes, and carrier fees are billed
-              from your prepaid wallet with auto-recharge. WhatsApp is not
-              included.
-            </p>
+            <p>{WALLET_USAGE_NOTE}</p>
           </div>
         </motion.div>
       </div>
